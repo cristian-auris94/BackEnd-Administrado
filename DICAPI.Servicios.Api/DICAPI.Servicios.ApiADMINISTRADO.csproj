@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a10891cc-d285-489f-818c-d5b2c4ce4d63</UserSecretsId>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DICAPI.Servicios.Application\DICAPI.Servicios.Application.csproj" />
+    <ProjectReference Include="..\DICAPI.Servicios.Domain\DICAPI.Servicios.Domain.csproj" />
+    <ProjectReference Include="..\DICAPI.Servicios.Infrastructure\DICAPI.Servicios.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
