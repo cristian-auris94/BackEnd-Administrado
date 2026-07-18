@@ -56,4 +56,22 @@ public sealed class AdministradoRepository : IAdministradoRepository
             cancellationToken: cancellationToken
             ));
     }
+    public async Task<IEnumerable<DetalleDeuda>> ObtenerDeudasPendientesAsync(long idAdministrado, CancellationToken cancellationToken = default)
+    {
+        const string sql = @"SELECT 
+                                    Importe, 
+                                    Saldo, 
+                                    id_Administrado, 
+                                    id_Nave, 
+                                    id_DetalleDeuda 
+                                 FROM dbo.m_DetalleDeuda 
+                                 WHERE Id_Administrado = @IdAdministrado AND Saldo > 0";
+
+        using var connection = _context.CreateConnection();
+
+        return await connection.QueryAsync<DetalleDeuda>(new CommandDefinition(
+            sql,
+            new { IdAdministrado = idAdministrado },
+            cancellationToken: cancellationToken));
+    }
 }

@@ -26,4 +26,8 @@ public sealed class AdministradoService : IAdministradoService
     {
         return await _repository.ObtenerPorIdAsync(id, cancellationToken);
     }
+    public async Task<IEnumerable<DetalleDeuda>> ObtenerDeudasPendientesAsync(long idAdministrado, CancellationToken cancellationToken = default)
+    {
+        return await _repository.ObtenerDeudasPendientesAsync(idAdministrado, cancellationToken);
+    }
 }

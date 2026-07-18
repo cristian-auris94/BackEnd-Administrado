@@ -18,4 +18,6 @@ public interface IAdministradoRepository
     /// Obtiene de la base de datos un administrado por su llave primaria (bigint).
     /// </summary>
     Task<Administrado?> ObtenerPorIdAsync(long id, CancellationToken cancellationToken = default);
+    // NUEVO MÉTODO
+    Task<IEnumerable<DetalleDeuda>> ObtenerDeudasPendientesAsync(long idAdministrado, CancellationToken cancellationToken = default);
 }

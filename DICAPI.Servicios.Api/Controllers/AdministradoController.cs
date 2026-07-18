@@ -3,7 +3,6 @@ using DICAPI.Servicios.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 
-
 namespace DICAPI.Servicios.API.Controllers;
 
 [ApiController]
@@ -43,7 +42,6 @@ public sealed class AdministradoController : ControllerBase
         var result = await _service.ObtenerAsync(idAdministrado, numTipoDocumento?.Trim(), emailAdministrado?.Trim(), cancellationToken);
         return Ok(ApiResponse.Ok("Administrados encontrados", result));
     }
-
     /// <summary>
     /// Obtiene un administrado específico por su ID único.
     /// </summary>
@@ -62,5 +60,17 @@ public sealed class AdministradoController : ControllerBase
         }
 
         return Ok(ApiResponse.Ok("Detalle del administrado obtenido", result));
+    }
+    
+    [HttpGet("{idAdministrado:long}/deudas-pendientes")]
+    public async Task<ActionResult<ApiResponse>> ObtenerDeudasPendientes([FromRoute] long idAdministrado, CancellationToken cancellationToken)
+    {
+        if (idAdministrado <= 0)
+        {
+            return BadRequest(ApiResponse.Fail("El ID del administrado debe ser válido."));
+        }
+
+        var result = await _service.ObtenerDeudasPendientesAsync(idAdministrado, cancellationToken);
+        return Ok(ApiResponse.Ok("Deudas pendientes obtenidas con éxito", result));
     }
 }

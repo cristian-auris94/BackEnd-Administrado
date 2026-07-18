@@ -94,9 +94,9 @@ namespace DICAPI.Servicios.Api
             {
                 options.AddFixedWindowLimiter("strict", limiterOptions =>
                 {
-                    limiterOptions.PermitLimit = 10;
-                    limiterOptions.Window = TimeSpan.FromSeconds(10);
-                    limiterOptions.QueueLimit = 0;
+                    limiterOptions.PermitLimit = 10;        // <-- Máximo 10 peticiones
+                    limiterOptions.Window = TimeSpan.FromSeconds(10); // <-- En una ventana de 10 segundos
+                    limiterOptions.QueueLimit = 0;          // <-- No se permite cola de espera
                 });
             });
 

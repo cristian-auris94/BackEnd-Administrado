@@ -17,4 +17,6 @@ public interface IAdministradoService
     /// Obtiene un administrado específico por su identificador único (Id_Administrado).
     // </summary>
     Task<Administrado?> ObtenerPorIdAsync(long id, CancellationToken cancellationToken = default);
+    // NUEVO MÉTODO
+    Task<IEnumerable<DetalleDeuda>> ObtenerDeudasPendientesAsync(long idAdministrado, CancellationToken cancellationToken = default);
 }
